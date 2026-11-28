@@ -1,68 +1,96 @@
-IN 
-STO A 
-IN 
-STO B 
-
-# Scored on comments to so ensure sufficient
-
-TOP LDA A 
-    BRZ SWAP
-    LDA zero
-    STO count
-    LDA A
-    STO working 
-
+# Store the 2 inputs as A and B
+# Work on A while B waits, then swap the values in A and B
+# ENDCHK handles cases where both inputs are 0
+        IN
+        STO A
+        OUT
+        IN
+        STO B
+        OUT
+	BR  ENDCHK
+# TOP is the main loop: load A, if one of A,B is 0, then goto ONEDONE
+# Otherwise, create a copy of A to work on, and set the count (digit sum) to 0
+TOP     LDA A
+        BRZ ONEDONE
+        STO working
+        LDA zero
+        STO count
+# Subtract 100 from working, if negative, carry on to tens digit (TLOOP)
+# If subtraction gives positive or 0, then the hundreds are ok, goto HOK
 HLOOP   LDA working
         SUB hundred
         BRP HOK
-        BR TLOOP
-HOK STO working
-    LDA count
-    ADD one
-    STO count
-    BR HLOOP
-
+# Our last subtraction was negative, so we need to load the last safe value from working
+# Subtract 10 from working, if negative, fall through to answer (ind. of units)
 TLOOP   LDA working
         SUB ten
         BRP TOK
-        BR UNITS
-TOK STO working
-    LDA count
-    ADD one
-    STO count
-    BR TLOOP
-
-UNITS   LDA working
-        ADD count
-        STO count
-
-LDA A 
-SUB count
-STO A 
-OUT
-
-SWAP    LDA A 
+# Notice (after many attempts) that the units digit is irrelevant:
+# Given number 100h + 10t + 1u
+# Digit sum h + t + u
+# Number - digit sum = 99h + 9t (independent of u)
+# Now count holds 99h + 9t, which is the next working value, and our output at this step
+	LDA count
+	STO A
+# Output the new value of A
+# When A already 0, TOP jumps straight here to output 0
+ONEDONE OUT
+# Swap over the values stored inside A and B by using a temporary store for A
+# Side records whose turn just finished (0 for first number, 1 for second number)
+# After first number, goto FIRST
+# After second number's turn, reset side to 0 (we have completed a full round)
+	LDA A
         STO temp
-        LDA B 
+        LDA B
         STO A
         LDA temp
         STO B
-
-        LDA A
-        ADD B 
+        LDA side
+        BRZ FIRST
+        LDA zero
+        STO side
+# Finally, check if both are 0
+ENDCHK	LDA A
+        BRZ CHECKB
+        BR TOP
+# A is 0, we need to check if B is 0 too
+# If so, stop the loop
+# Otherwise, continue with the digit sum
+CHECKB  LDA B
         BRZ STOP
         BR TOP
-
+# Number 1's turn finished, set side to 1, work on second number
+FIRST   LDA one
+        STO side
+        BR TOP
+# For each hundred we take away, we add 99 to the answer
+# This is the 'h' part from number - digit sum = 99h + 9t from earlier
+HOK     STO working
+        LDA count
+        ADD n99
+        STO count
+        BR HLOOP
+# From each ten we take away, we add 9 to the answer
+# This is the 't' part from number - digit sum = 99h + 9t from earlier
+TOK     STO working
+        LDA count
+        ADD n9
+        STO count
+        BR TLOOP
+# Both numbers gave a 0 is the only way to get here
 STOP    HLT
-
-A       DAT
-B       DAT
-count   DAT
-working DAT
-temp    DAT
+# Variables and constants that we stored
+A       DAT 0
+B       DAT 0
+count   DAT 0
+working DAT 0
+temp    DAT 0
+side    DAT 0
 zero    DAT 0
 one     DAT 1
 ten     DAT 10
+n9	DAT 9
+n99	DAT 99
 hundred DAT 100
 
     
