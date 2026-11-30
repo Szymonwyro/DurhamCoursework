@@ -1,0 +1,9 @@
+question relates to time complexities specified in courseword pdf
+
+(a) the terms are O(n^2), O(nlogn) and O(n)
+    since nlogn / n^2 tends to 0 as n grows, n^2 grows faster
+    so TRUE - it is O(n^2)
+(b)
+(c)
+(d)
+(e)
