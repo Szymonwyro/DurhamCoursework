@@ -1,3 +1,5 @@
+from q3_supplementary import HashTable
+
 def hash_linear(d):
     """Inserts/deletes keys from the list d into a hash table
     and returns the HashTable which contains the state of the 
@@ -10,7 +12,26 @@ def hash_linear(d):
 
     Replaces deleted values by Tombstones (None)
     """
-    raise NotImplementedError("Implement this function")
+    # hash function: h(k) = 7k + 11 mod(23)
+
+    lin_hash_table = HashTable(23)
+    
+    for key in d:
+        if key < 0:
+            # find match, remove it and put a tombstone
+            start = ((7 * (-key)) + 11) % 23
+            for i in range(23):
+                index = (start + i) % 23
+                if lin_hash_table.lookup(index) == -key:
+                    lin_hash_table.store(index, None)
+                    break
+        else:
+            start = ((7 * key) + 11) % 23
+            for i in range(23):
+                index = (start + i) % 23
+                if lin_hash_table.lookup(index) in ('-', None):
+                    lin_hash_table.store(index, key)
+                    break
 
 def hash_quadratic(d):
     """Inserts/deletes keys from the list d into a hash table
