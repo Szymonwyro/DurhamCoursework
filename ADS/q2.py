@@ -6,60 +6,38 @@ def fetch(linked_grid, i, j):
     """
     i_value = linked_grid.head
 
-    if i == 1:
-        pass
-    else:
-        for i in range(1,i):
-            i_value = i_value.nextX
+    for i in range(i -1):
+        i_value = i_value.nextY
 
     j_value = i_value
 
-    if j == 1:
-        pass
-    else:
-        for j in range(1,j):
-            j_value = i_value.nextY
+    for j in range(j-1):
+        j_value = j_value.nextX
     
     return j_value.data
 
-
 def equal_values(linked_grid_a, linked_grid_b):
-    countax = 0
-    countay = 0
-    countbx = 0
-    countby = 0
 
-    ax = linked_grid_a.head
-    ay = linked_grid_a.head
+    if linked_grid_a.sizeX != linked_grid_b.sizeX:
+        return False
+    if linked_grid_a.sizeY != linked_grid_b.sizeY:
+        return False
+    # from here onwards we know they are the same size
 
-    if linked_grid_a.head == None:
-        pass
-    else:
-        while ax.nextX != None:
-            countax += 1
-            ax = ax.nextX
-        size_ax = countax + 1
-        while ay.nextY != None:
-            countay += 1
-            ay = ay.nextY
-        size_ay = countax + 1
+    row_a = linked_grid_a.head
+    row_b = linked_grid_b.head
+    while row_a is not None:
+        node_a = row_a
+        node_b = row_b
+        while node_a is not None:
+            if node_a != node_b:
+                return False
+            node_a = node_a.nextX
+            node_b = node_b.nextX
+        row_a = row_a.nextY
+        row_b = row_b.nextY
 
-    bx = linked_grid_b.head
-    by = linked_grid_b.head
-
-    if linked_grid_b.head == None:
-            pass
-    else:
-        while bx.nextX != None:
-            countbx += 1
-            bx = bx.nextX
-        size_bx = countbx + 1
-        while by.nextY != None:
-            countby += 1
-            by = by.nextY
-        size_by = countby +1
-
-    return [size_ax, size_ay] == [size_bx, size_by]
+    return True
 
 def extract_row(linked_grid,i):     
     """Removes row i from the input linked grid and
@@ -81,7 +59,7 @@ def extract_row(linked_grid,i):
             above = above.nextY
             below = below.nextY
 
-        extracted_start
+        extracted_start = above.nextY
         node = extracted_start
         while node is not None:
             node.nextY = None
@@ -93,13 +71,13 @@ def extract_row(linked_grid,i):
             if below is not None:
                 below = below.nextX
 
-
+    linked_grid.sizeY -= 1
     return LinkedGrid(extracted_start, linked_grid.sizeX, 1)         
 
 def extract_column(linked_grid,j):
     if j == 1:
         extracted_start = linked_grid.head
-        linked_grid.head = linked_grid.head.next
+        linked_grid.head = linked_grid.head.nextX
         new_node = extracted_start
         while new_node is not None:
             new_node.nextX = None
@@ -124,14 +102,44 @@ def extract_column(linked_grid,j):
             if right is not None:
                 right = right.nextY
 
+    linked_grid.sizeX -= 1
     return LinkedGrid(extracted_start, 1, linked_grid.sizeY)
     
 def transpose(linked_grid):
-    """Returns the transpose of the input linked grid.
-    May modify the input linked grid."""
-    raise NotImplementedError("Implement this function")
+    row = linked_grid.head
+    while row is not None:
+        next_row = row.nextY
+        node = row
+        while node is not None:
+            next_node = node.nextX
+            temp = node.nextX
+            node.nextX = node.nextY
+            node.nextY = temp
+            node = next_node
+        row = next_row
+    tempSize = linked_grid.sizeX
+    linked_grid.sizeX = linked_grid.sizeY
+    linked_grid.sizeY = tempSize
+
+    return linked_grid
+
 
 def element_wise_multiply(linked_grid_a, linked_grid_b):
     """Returns a linked grid which is the element-wise product of the two input linked grids.
     Assumes the two input linked grids have the same dimensions. May modify inputs."""
+    # take linked_grid_a and multiply each of its vlaues by the corresponding one in b
+    row_a = linked_grid_a.head
+    row_b = linked_grid_b.head
+    while row_a is not None:
+        node_a = row_a
+        node_b = row_b
+        while node_a is not None:
+            node_a.data *= node_b.data
+            node_a = node_a.nextX
+            node_b = node_b.nextX
+        row_a = row_a.nextY
+        row_b = row_b.nextY
+
+    return linked_grid_a
+    
     raise NotImplementedError("Implement this function")
