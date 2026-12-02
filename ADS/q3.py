@@ -45,4 +45,20 @@ def hash_quadratic(d):
 
     Replaces deleted values by Tombstones (None)
     """
-    raise NotImplementedError("Implement this function")
+    quad_hash_table = HashTable(23)
+    for key in d:
+        if key < 0:
+            # find match, remove it and put a tombstone
+            start = ((7 * (-key)) + 11) % 23
+            for i in range(23):
+                index = (start + i*i) % 23
+                if quad_hash_table.lookup(index) == -key:
+                    quad_hash_table.store(index, None)
+                    break
+        else:
+            start = ((7 * key) + 11) % 23
+            for i in range(23):
+                index = (start + i*i) % 23
+                if quad_hash_table.lookup(index) in ('-', None):
+                    quad_hash_table.store(index, key)
+                    break
