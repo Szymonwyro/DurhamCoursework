@@ -12,13 +12,10 @@
 
 import copy
 
-# use deepcopy to modify a copy without changing A
-
-# function check_miller(A) returns True if an array is indeed a Miller array
-
 def check_miller(A):
     n = len(A)
     target = set(range(1, n+1))
+    # consulted claude opus 5.5 medium for this idea
 
     for i in range(n):
         if len(A[i]) != n or set(A[i]) != target:
@@ -32,4 +29,28 @@ def check_miller(A):
     return True
 
 def all_miller(A):
-    pass
+    n = len(A)
+    grid = [[0] for i in range(n)]          # arbitary initial state for the grid
+    row_used = [set() for j in range(n)]    # initialise sets for each row
+    col_used = [set() for j in range(n)]    # initialise sets for each column
+    results = []
+    # recursive approach to move along each position in the gird
+    # our base case is where we are at position nxn; all values filled
+    def fill(pos):
+        if pos == n * n:
+            results.append(copy.deepcopy(grid))
+            return results
+        row = pos // n
+        col = pos % n
+        for v in range(1, n+1):
+            if v not in row_used[row] or v not in col_used[col]:
+                grid[row][col] = v
+                row_used[row].add(v)
+                col_used[col].add(v)
+                fill(pos + 1)
+                row_used[row].remove(v)
+                col_used[col].remove(v)
+
+    
+
+
