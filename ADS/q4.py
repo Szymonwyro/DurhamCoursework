@@ -1,15 +1,3 @@
-#Let us call a two-dimensional n ×n array A a Miller array of size n if (a) every element in the
-#array A[i][j] is drawn from the set of integers C = {1, 2, ..., n}, (b) each row is a permutation
-#of C, and (c) each column is a permutation of C. In other words, the Miller array is filled
-#using n sets of n integers in such a way that no row or column contains the same integer
-#twice.
-#Concretely, here is an example of a Miller array A of size 4:
-#A =
-#4 3 2 1
-#3 2 1 4
-#2 1 4 3
-#1 4 3 2
-
 import copy
 
 def check_miller(A):
@@ -29,13 +17,15 @@ def check_miller(A):
     return True
 
 def all_miller(A):
-    n = len(A)
-    grid = [[0] for i in range(n)]          # arbitary initial state for the grid
+    
+    n = A
+    grid = [[0]*n for i in range(n)]        # arbitary initial state for the grid (all 0's)
     row_used = [set() for j in range(n)]    # initialise sets for each row
     col_used = [set() for j in range(n)]    # initialise sets for each column
     results = []
+
     # recursive approach to move along each position in the gird
-    # our base case is where we are at position nxn; all values filled
+    # our base case is where we are at position n x n; all values filled
     def fill(pos):
         if pos == n * n:
             results.append(copy.deepcopy(grid))
@@ -43,7 +33,7 @@ def all_miller(A):
         row = pos // n
         col = pos % n
         for v in range(1, n+1):
-            if v not in row_used[row] or v not in col_used[col]:
+            if v not in row_used[row] and v not in col_used[col]:
                 grid[row][col] = v
                 row_used[row].add(v)
                 col_used[col].add(v)
@@ -51,6 +41,6 @@ def all_miller(A):
                 row_used[row].remove(v)
                 col_used[col].remove(v)
 
-    
+    fill(0)
 
-
+    return results
