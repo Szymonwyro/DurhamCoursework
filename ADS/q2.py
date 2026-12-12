@@ -30,7 +30,7 @@ def equal_values(linked_grid_a, linked_grid_b):
         node_a = row_a
         node_b = row_b
         while node_a is not None:
-            if node_a != node_b:
+            if node_a.data != node_b.data:
                 return False
             node_a = node_a.nextX
             node_b = node_b.nextX
@@ -141,5 +141,3 @@ def element_wise_multiply(linked_grid_a, linked_grid_b):
         row_b = row_b.nextY
 
     return linked_grid_a
-    
-    raise NotImplementedError("Implement this function")
