@@ -1,9 +1,25 @@
-question relates to time complexities specified in courseword pdf
+Question 5
 
-(a) the terms are O(n^2), O(nlogn) and O(n)
-    since nlogn / n^2 tends to 0 as n grows, n^2 grows faster
-    so TRUE - it is O(n^2)
-(b)
-(c)
-(d)
-(e)
+(a) the expression must grow no faster than x^2 to be O(x^2)
+    45x / x^2 tends to 0 for large x
+    3xlog_2(x) / x^2 tends to 0 for large x
+    2x^2 / x^2 is 2, giving us a constant growth rate, hence not faster
+    TRUE. The expression is O(x^2)
+(b) the expression must have the same growth rate as x^3 to be bigTheta(x^3)
+    -12x^2 / x^3 tends to 0 for large x
+    7x^3 / x^3 becomes just 7, so we have a constant growth rate
+    TRUE, the expression is bigTheta(x^3)
+(c) the expression must grow stictly slower than 2^x to be o(2^x)
+    5 * x^(sqrt(x)/log_2(x)) / 2^x
+    we can rewrite x = 2^(log_2(x))
+    this gives us the expression being 5 * 2^qrt(x)
+    5 * 2^sqrt(x) / 2^x is  5 * 2^(sqrt(x) - x) which tends to 0 for large x
+    TRUE, the expression is o(2^x)
+(d) the expression must grow strictly faster than 1/x^2 to be littleOmega(1/x^2)
+    1/x / 1/x^2 is x, which tends to positive infinity for large x
+    TRUE, the expression is littleOmega(1/x^2)
+(e) for the expression to be bigOmega(x^2.001), it must grow at least as fast as x^2.001
+    x^2log_2(x) / x^2.001 = log_2(x) / x^0.001
+    this is tricky, but as we consider limits to infinity, we can use L'Hoptials rule
+    for (extremely) large x, log_2(x) / x^0.001 tends to 0 (does not grow at least as fast)
+    FALSE, the expression is not bigOmega(x^2.001)
