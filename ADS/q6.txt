@@ -1,0 +1,26 @@
+Question 6
+
+(a) a = 4, b = 3, f(n) = 10n^2
+    1. we compare n^(log_3(4)) and n^2
+    1<log_3(4)<2 so n^2 is polynomially bigger than n^(log_3(4))
+    we can choose delta = 0.5
+    potentially case 3, check:
+    2. we need a * f(n/b) <= c * f(n) for some c < 1
+    4 * 10 * (n/3)^2 <= c * 10(n)^2
+    4/9 <= c
+    so we can choose c = 4/9
+    T(n) = bigTheta(n^2)
+
+(b) a = 4, b = 2, f(n) = 10n^2
+    1. we compare n^log_2(4) and n^2
+    n^2 and n^2 are equal, delta = 0
+    this points to case 2
+    case 2 with k = 0
+    T(n) = bigTheta(n^(log_2(4)) * log^1(n)) (which is the same as...)
+    T(n) = bigTheta(n^2 * log(n))
+
+(c)
+
+(d)
+
+(e)
